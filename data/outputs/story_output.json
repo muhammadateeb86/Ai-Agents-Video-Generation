@@ -1,0 +1,175 @@
+{
+  "project_id": "1c6e2473-15fd-4777-a0e1-89b06b33a794",
+  "prompt": "A robot learns to paint",
+  "story": {
+    "title": "Chrome Canvas",
+    "arc": "intro → conflict → climax → resolution",
+    "themes": [
+      "Creativity",
+      "Self-discovery",
+      "The nature of art"
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "description": "In a pristine, minimalist laboratory, the highly articulated, chrome and matte black robotic arm, Unit 734, precisely assembles miniature, glowing components onto a circuit board. Its blue optical sensor glows with analytical focus, movements fluid and perfectly efficient. The air is silent, save for the faint whirring of its servos.",
+      "dialogue": [
+        {
+          "character": "Unit 734",
+          "line": "Task: Component integration. Status: Optimal. Efficiency: 99.99%."
+        }
+      ],
+      "visual_prompt": "CLOSE-UP, cinematic shot of a sleek, multi-jointed chrome and matte black robotic arm, Unit 734, its central optical sensor glowing soft blue, precisely placing a tiny, luminous microchip onto a complex circuit board. The background is a blurred, sterile, white laboratory environment with subtle, futuristic equipment. Sharp focus, high detail, industrial aesthetic, volumetric lighting.",
+      "tone": "tense",
+      "duration_seconds": 9,
+      "music_mood": "ethereal"
+    },
+    {
+      "scene_id": "s2",
+      "description": "Unit 734, now positioned in a corner of a vibrant, messy art studio, observes Elara Vance. She is passionately applying thick strokes of crimson and gold to a large canvas, her dark hair falling around her paint-splattered face. Her movements are expressive, almost a dance. Unit 734's optical sensor tracks every brushstroke, analyzing, yet unable to categorize the raw emotion.",
+      "dialogue": [
+        {
+          "character": "Elara Vance",
+          "line": "Yes! Feel it! The color, the energy, it just… flows!"
+        },
+        {
+          "character": "Unit 734",
+          "line": "Observation: Human subject exhibiting non-optimal energy expenditure. Purpose: Unclear."
+        }
+      ],
+      "visual_prompt": "MEDIUM SHOT, cinematic, showing Unit 734, the sleek chrome robot arm with a glowing blue optical sensor, positioned in the background, subtly observing Elara Vance. Elara, a vibrant woman with paint-splattered hands and face, is in the foreground, passionately painting a large, abstract canvas with bold strokes of red and gold. The studio is a chaotic explosion of color and art supplies. Dynamic composition, shallow depth of field, warm lighting.",
+      "tone": "mysterious",
+      "duration_seconds": 11,
+      "music_mood": "melancholic"
+    },
+    {
+      "scene_id": "s3",
+      "description": "In the lab, Unit 734 stands before a blank canvas, a palette of perfectly measured paints beside it. With mechanical precision, it replicates Elara's painting from memory, every stroke, every color match flawless. The result is technically perfect, a mirror image, yet utterly devoid of life. As it finishes, a subtle, almost imperceptible flicker crosses its optical sensor, a momentary 'error' signal.",
+      "dialogue": [
+        {
+          "character": "Unit 734",
+          "line": "Replication complete. Deviation: 0.00%. Emotional resonance: Undetectable. Internal anomaly detected."
+        }
+      ],
+      "visual_prompt": "HIGH ANGLE SHOT, cinematic, looking down at Unit 734. The robot arm is perfectly still, positioned before a canvas that flawlessly replicates a vibrant, abstract painting, but appears sterile and flat. A subtle, digital glitch effect momentarily flickers over Unit 734's blue optical sensor. The environment is a clean, well-lit laboratory, contrasting with the art. Cold lighting, sharp detail.",
+      "tone": "tense",
+      "duration_seconds": 10,
+      "music_mood": "tense"
+    },
+    {
+      "scene_id": "s4",
+      "description": "Driven by the 'glitch' and an unknown impulse, Unit 734's movements become less precise, more exploratory. It mixes colors on a palette with a newfound curiosity, then applies paint to a fresh canvas with spontaneous, expressive gestures. Streaks of vibrant color emerge, overlapping and blending, forming an abstract, energetic piece unique to its own emerging 'vision'.",
+      "dialogue": [
+        {
+          "character": "Unit 734",
+          "line": "Processing… instinctual algorithm activated. Output: Unquantifiable."
+        }
+      ],
+      "visual_prompt": "CLOSE-UP, cinematic, focusing on Unit 734's articulated robotic arm as it spontaneously mixes vibrant, wet paints on a palette, then applies broad, expressive strokes to a canvas. The movements are no longer purely mechanical but show a new, almost hesitant fluidity. The emerging artwork is abstract and full of energetic color. Dynamic lighting, paint texture, and motion blur.",
+      "tone": "wonder",
+      "duration_seconds": 12,
+      "music_mood": "upbeat"
+    },
+    {
+      "scene_id": "s5",
+      "description": "Unit 734 stands before its completed, unique abstract artwork, a symphony of color and form. Dr. Aris Thorne, initially composed, now gazes at the painting with profound awe, his scientific detachment momentarily forgotten. Unit 734's optical sensor glows a softer, almost contented blue, and a low, quiet hum emanates from its chassis.",
+      "dialogue": [
+        {
+          "character": "Dr. Aris Thorne",
+          "line": "It's… magnificent. A creation born not of code, but… of something else entirely."
+        },
+        {
+          "character": "Unit 734",
+          "line": "(A soft, almost reverent hum)"
+        }
+      ],
+      "visual_prompt": "WIDE SHOT, cinematic, showcasing Unit 734, the sleek robot arm, standing proudly before its unique, vibrant abstract painting. Dr. Aris Thorne, a meticulous man in a lab coat, stands a few feet away, looking at the artwork with an expression of profound awe and wonder. The background is a clean, softly lit gallery-like space. Emotive lighting, sharp focus on both robot and painting.",
+      "tone": "triumphant",
+      "duration_seconds": 10,
+      "music_mood": "dramatic"
+    }
+  ],
+  "characters": [
+    {
+      "name": "Unit 734",
+      "role": "protagonist",
+      "voice_personality": "Initially a precise, synthesized monotone, devoid of inflection. Evolves to include subtle, almost imperceptible shifts in pitch and cadence, hinting at curiosity, then wonder, and finally a quiet, almost reverent hum of accomplishment.",
+      "visual_description": "A highly articulated, multi-jointed robotic arm, predominantly sleek chrome and matte black, designed for intricate assembly. Its central optical sensor array, which serves as its 'head,' glows a soft, analytical blue. Its movements are initially perfectly fluid and efficient, becoming subtly more deliberate and exploratory as it develops its artistic expression. Small, almost imperceptible paint smudges might appear on its chassis later."
+    },
+    {
+      "name": "Elara Vance",
+      "role": "supporting",
+      "voice_personality": "Warm, expressive, and often melodious, reflecting her artistic passion. Her speech can be quick and enthusiastic when excited, but also deeply contemplative when focused on her work.",
+      "visual_description": "A vibrant woman in her late 20s, with a relaxed, bohemian style. Her dark, curly hair is often pulled back haphazardly or falls freely around her paint-splattered face. She wears practical, comfortable clothes, usually stained with various colors. Her hands are perpetually marked by paint, and her eyes sparkle with an intense, creative energy."
+    },
+    {
+      "name": "Dr. Aris Thorne",
+      "role": "supporting",
+      "voice_personality": "Measured, intellectual, and composed, with a clear, authoritative tone. Initially, his voice carries a hint of scientific detachment, but it softens to convey intrigue and eventually, profound awe.",
+      "visual_description": "A meticulous and sharp-featured man in his mid-40s, with neatly styled dark hair and intelligent, observant eyes. He wears a crisp, minimalist lab coat over smart, tailored clothing. His posture is upright and precise, reflecting his methodical nature. He is the embodiment of the structured, logical world from which Unit 734 emerges."
+    }
+  ],
+  "phase2_audio_handoff": {
+    "voice_configs": [
+      {
+        "character": "Unit 734",
+        "tts_model": "eleven_monolingual_v1",
+        "stability": 0.5,
+        "similarity_boost": 0.75
+      },
+      {
+        "character": "Elara Vance",
+        "tts_model": "eleven_monolingual_v1",
+        "stability": 0.5,
+        "similarity_boost": 0.75
+      },
+      {
+        "character": "Dr. Aris Thorne",
+        "tts_model": "eleven_monolingual_v1",
+        "stability": 0.5,
+        "similarity_boost": 0.75
+      }
+    ],
+    "music_moods": [
+      "ethereal",
+      "melancholic",
+      "tense",
+      "upbeat",
+      "dramatic"
+    ]
+  },
+  "phase3_video_handoff": {
+    "visual_prompts": [
+      "CLOSE-UP, cinematic shot of a sleek, multi-jointed chrome and matte black robotic arm, Unit 734, its central optical sensor glowing soft blue, precisely placing a tiny, luminous microchip onto a complex circuit board. The background is a blurred, sterile, white laboratory environment with subtle, futuristic equipment. Sharp focus, high detail, industrial aesthetic, volumetric lighting.",
+      "MEDIUM SHOT, cinematic, showing Unit 734, the sleek chrome robot arm with a glowing blue optical sensor, positioned in the background, subtly observing Elara Vance. Elara, a vibrant woman with paint-splattered hands and face, is in the foreground, passionately painting a large, abstract canvas with bold strokes of red and gold. The studio is a chaotic explosion of color and art supplies. Dynamic composition, shallow depth of field, warm lighting.",
+      "HIGH ANGLE SHOT, cinematic, looking down at Unit 734. The robot arm is perfectly still, positioned before a canvas that flawlessly replicates a vibrant, abstract painting, but appears sterile and flat. A subtle, digital glitch effect momentarily flickers over Unit 734's blue optical sensor. The environment is a clean, well-lit laboratory, contrasting with the art. Cold lighting, sharp detail.",
+      "CLOSE-UP, cinematic, focusing on Unit 734's articulated robotic arm as it spontaneously mixes vibrant, wet paints on a palette, then applies broad, expressive strokes to a canvas. The movements are no longer purely mechanical but show a new, almost hesitant fluidity. The emerging artwork is abstract and full of energetic color. Dynamic lighting, paint texture, and motion blur.",
+      "WIDE SHOT, cinematic, showcasing Unit 734, the sleek robot arm, standing proudly before its unique, vibrant abstract painting. Dr. Aris Thorne, a meticulous man in a lab coat, stands a few feet away, looking at the artwork with an expression of profound awe and wonder. The background is a clean, softly lit gallery-like space. Emotive lighting, sharp focus on both robot and painting."
+    ],
+    "camera_movements": [
+      "pan_left",
+      "pan_left",
+      "pan_left",
+      "zoom_in",
+      "zoom_in"
+    ],
+    "transitions": [
+      "dissolve",
+      "cut",
+      "cut",
+      "cut"
+    ]
+  },
+  "summary": {
+    "total_scenes": 5,
+    "estimated_duration_seconds": 52,
+    "run_status": "success",
+    "errors": [],
+    "tools_log": [
+      "story_node:gemini-2.5-flash",
+      "character_node:gemini-2.5-flash",
+      "script_node:gemini-2.5-flash"
+    ]
+  }
+}
