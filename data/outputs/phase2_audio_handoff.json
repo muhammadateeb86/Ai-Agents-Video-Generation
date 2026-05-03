@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "project_id": "550e8400-e29b-41d4-a716-446655440000",
   "scenes": [
     {
@@ -34,4 +35,33 @@
     ],
     "music_moods": ["ethereal", "tense", "upbeat", "melancholic"]
   }
+=======
+  "voice_configs": [
+    {
+      "character": "Unit 734",
+      "tts_model": "eleven_monolingual_v1",
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    },
+    {
+      "character": "Elara Vance",
+      "tts_model": "eleven_monolingual_v1",
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    },
+    {
+      "character": "Dr. Aris Thorne",
+      "tts_model": "eleven_monolingual_v1",
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  ],
+  "music_moods": [
+    "ethereal",
+    "melancholic",
+    "tense",
+    "upbeat",
+    "dramatic"
+  ]
+>>>>>>> origin/Member-1
 }

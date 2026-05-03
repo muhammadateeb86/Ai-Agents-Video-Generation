@@ -1,4 +1,5 @@
 langchain
+<<<<<<< HEAD
 langchain-community
 langchain-google-genai
 google-generativeai
@@ -13,3 +14,13 @@ langgraph>=0.2.0,<0.3.0
 
 pytest>=7.0.0,<8.0.0
 responses>=0.25.0,<0.26.0
+=======
+langgraph
+langchain-community
+langchain-google-genai
+google-generativeai
+pydantic>=2.0
+python-dotenv
+pytest
+uuid
+>>>>>>> origin/Member-1
