@@ -1,0 +1,37 @@
+{
+  "project_id": "550e8400-e29b-41d4-a716-446655440000",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "dialogue": [
+        { "character": "Unit 734", "line": "I can't believe this." },
+        { "character": "Elara Vance", "line": "Fascinating discovery." }
+      ],
+      "tone": "wonder",
+      "music_mood": "ethereal",
+      "duration_seconds": 8
+    },
+    {
+      "scene_id": "s2",
+      "dialogue": [
+        { "character": "Dr. Aris Thorne", "line": "We must report back immediately." }
+      ],
+      "tone": "tense",
+      "music_mood": "tense",
+      "duration_seconds": 7
+    }
+  ],
+  "characters": [
+    { "name": "Unit 734", "voice_personality": "precise and analytical" },
+    { "name": "Elara Vance", "voice_personality": "calm and thoughtful" },
+    { "name": "Dr. Aris Thorne", "voice_personality": "authoritative" }
+  ],
+  "phase2_audio_handoff": {
+    "voice_configs": [
+      { "character": "Unit 734", "tts_model": "eleven_monolingual_v1", "stability": 0.5, "similarity_boost": 0.75 },
+      { "character": "Elara Vance", "tts_model": "eleven_monolingual_v1", "stability": 0.5, "similarity_boost": 0.75 },
+      { "character": "Dr. Aris Thorne", "tts_model": "eleven_monolingual_v1", "stability": 0.5, "similarity_boost": 0.75 }
+    ],
+    "music_moods": ["ethereal", "tense", "upbeat", "melancholic"]
+  }
+}
