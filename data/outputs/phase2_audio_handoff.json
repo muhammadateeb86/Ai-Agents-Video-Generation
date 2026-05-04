@@ -1,67 +1,174 @@
 {
-<<<<<<< HEAD
-  "project_id": "550e8400-e29b-41d4-a716-446655440000",
+  "project_id": "climactic-audio-demo-001",
   "scenes": [
     {
       "scene_id": "s1",
       "dialogue": [
-        { "character": "Unit 734", "line": "I can't believe this." },
-        { "character": "Elara Vance", "line": "Fascinating discovery." }
+        {
+          "character": "Tony Stark",
+          "line": "That breach is widening by the second. If it reaches the reactor core, the whole skyline goes up with it."
+        },
+        {
+          "character": "Doctor Strange",
+          "line": "Then we strike before it stabilizes. Hold your nerve, Stark. This is the last window we have."
+        }
       ],
-      "tone": "wonder",
-      "music_mood": "ethereal",
-      "duration_seconds": 8
+      "tone": "tense",
+      "music_mood": "dramatic",
+      "bgm_style": "blockbuster_orchestral",
+      "bgm_intensity": "high",
+      "duration_seconds": 10
     },
     {
       "scene_id": "s2",
       "dialogue": [
-        { "character": "Dr. Aris Thorne", "line": "We must report back immediately." }
+        {
+          "character": "Spider-Man",
+          "line": "There are civilians trapped under the bridge! I can get them out, but I need twenty seconds!"
+        },
+        {
+          "character": "Tony Stark",
+          "line": "You get ten. Move fast, think faster, and trust me to cover the sky."
+        }
       ],
-      "tone": "tense",
-      "music_mood": "tense",
-      "duration_seconds": 7
+      "tone": "wonder",
+      "music_mood": "upbeat",
+      "bgm_style": "blockbuster_orchestral",
+      "bgm_intensity": "high",
+      "duration_seconds": 10
+    },
+    {
+      "scene_id": "s3",
+      "dialogue": [
+        {
+          "character": "Scarlet Witch",
+          "line": "It is feeding on panic. Every scream is making it stronger."
+        },
+        {
+          "character": "Doctor Strange",
+          "line": "Then silence the fear. I will bind its center if you collapse the edges."
+        },
+        {
+          "character": "Scarlet Witch",
+          "line": "Then do not break concentration. I only get one chance at this."
+        }
+      ],
+      "tone": "mysterious",
+      "music_mood": "ethereal",
+      "bgm_style": "blockbuster_orchestral",
+      "bgm_intensity": "medium",
+      "duration_seconds": 11
+    },
+    {
+      "scene_id": "s4",
+      "dialogue": [
+        {
+          "character": "Thor",
+          "line": "Stand aside. Let thunder answer what words cannot."
+        },
+        {
+          "character": "Spider-Man",
+          "line": "You always sound incredible when things are exploding."
+        },
+        {
+          "character": "Thor",
+          "line": "Because battle is the language of storms, young warrior."
+        }
+      ],
+      "tone": "triumphant",
+      "music_mood": "dramatic",
+      "bgm_style": "blockbuster_orchestral",
+      "bgm_intensity": "extreme",
+      "duration_seconds": 10
+    },
+    {
+      "scene_id": "s5",
+      "dialogue": [
+        {
+          "character": "Tony Stark",
+          "line": "Everyone together. No holding back. We end it here, and we end it now."
+        },
+        {
+          "character": "Scarlet Witch",
+          "line": "I am with you."
+        },
+        {
+          "character": "Doctor Strange",
+          "line": "The path is open."
+        },
+        {
+          "character": "Thor",
+          "line": "Then let the heavens witness what comes next."
+        }
+      ],
+      "tone": "triumphant",
+      "music_mood": "dramatic",
+      "bgm_style": "blockbuster_orchestral",
+      "bgm_intensity": "extreme",
+      "duration_seconds": 13
     }
   ],
   "characters": [
-    { "name": "Unit 734", "voice_personality": "precise and analytical" },
-    { "name": "Elara Vance", "voice_personality": "calm and thoughtful" },
-    { "name": "Dr. Aris Thorne", "voice_personality": "authoritative" }
+    {
+      "name": "Tony Stark",
+      "voice_personality": "fast, confident, sharp-witted, battle-ready, and controlled under pressure"
+    },
+    {
+      "name": "Doctor Strange",
+      "voice_personality": "deep, composed, mystical, and strategically authoritative"
+    },
+    {
+      "name": "Spider-Man",
+      "voice_personality": "young, urgent, energetic, and emotionally sincere"
+    },
+    {
+      "name": "Scarlet Witch",
+      "voice_personality": "calm, intense, emotionally powerful, and quietly dangerous"
+    },
+    {
+      "name": "Thor",
+      "voice_personality": "bold, resonant, heroic, and thunderously commanding"
+    }
   ],
   "phase2_audio_handoff": {
     "voice_configs": [
-      { "character": "Unit 734", "tts_model": "eleven_monolingual_v1", "stability": 0.5, "similarity_boost": 0.75 },
-      { "character": "Elara Vance", "tts_model": "eleven_monolingual_v1", "stability": 0.5, "similarity_boost": 0.75 },
-      { "character": "Dr. Aris Thorne", "tts_model": "eleven_monolingual_v1", "stability": 0.5, "similarity_boost": 0.75 }
+      {
+        "character": "Tony Stark",
+        "tts_model": "eleven_monolingual_v1",
+        "stability": 0.44,
+        "similarity_boost": 0.84
+      },
+      {
+        "character": "Doctor Strange",
+        "tts_model": "eleven_monolingual_v1",
+        "stability": 0.57,
+        "similarity_boost": 0.8
+      },
+      {
+        "character": "Spider-Man",
+        "tts_model": "eleven_monolingual_v1",
+        "stability": 0.66,
+        "similarity_boost": 0.74
+      },
+      {
+        "character": "Scarlet Witch",
+        "tts_model": "eleven_monolingual_v1",
+        "stability": 0.5,
+        "similarity_boost": 0.86
+      },
+      {
+        "character": "Thor",
+        "tts_model": "eleven_monolingual_v1",
+        "stability": 0.48,
+        "similarity_boost": 0.88
+      }
     ],
-    "music_moods": ["ethereal", "tense", "upbeat", "melancholic"]
+    "music_moods": [
+      "dramatic",
+      "upbeat",
+      "ethereal",
+      "dramatic",
+      "dramatic"
+    ]
   }
-=======
-  "voice_configs": [
-    {
-      "character": "Unit 734",
-      "tts_model": "eleven_monolingual_v1",
-      "stability": 0.5,
-      "similarity_boost": 0.75
-    },
-    {
-      "character": "Elara Vance",
-      "tts_model": "eleven_monolingual_v1",
-      "stability": 0.5,
-      "similarity_boost": 0.75
-    },
-    {
-      "character": "Dr. Aris Thorne",
-      "tts_model": "eleven_monolingual_v1",
-      "stability": 0.5,
-      "similarity_boost": 0.75
-    }
-  ],
-  "music_moods": [
-    "ethereal",
-    "melancholic",
-    "tense",
-    "upbeat",
-    "dramatic"
-  ]
->>>>>>> origin/Member-1
 }

@@ -1,5 +1,4 @@
 langchain
-<<<<<<< HEAD
 langchain-community
 langchain-google-genai
 google-generativeai
@@ -8,19 +7,15 @@ pydantic>=2.0,<3.0
 
 requests>=2.31.0,<3.0.0
 pydub>=0.25.1,<1.0.0
+audioop-lts>=0.2.1; python_version >= "3.13"
 
 python-dotenv>=1.0.0,<2.0.0
 langgraph>=0.2.0,<0.3.0
+Pillow>=10.0.0,<13.0.0
 
 pytest>=7.0.0,<8.0.0
 responses>=0.25.0,<0.26.0
-=======
-langgraph
-langchain-community
-langchain-google-genai
-google-generativeai
-pydantic>=2.0
-python-dotenv
-pytest
-uuid
->>>>>>> origin/Member-1
+
+# Optional local Coqui fallback for audio generation.
+# Skip on Python 3.12+ because published distributions are not available there.
+TTS==0.22.0; python_version < "3.12"

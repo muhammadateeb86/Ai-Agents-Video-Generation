@@ -10,6 +10,7 @@ Entry point:
 from __future__ import annotations
 
 import json
+import importlib.util
 import logging
 import os
 import shutil
@@ -31,6 +32,61 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
+# Windows PATH hydration
+# ---------------------------------------------------------------------------
+def _hydrate_windows_path() -> None:
+    """
+    Some runners/IDEs launch Python with a truncated PATH on Windows.
+    Merge user + machine PATH entries from the registry into this process so
+    executables like ffmpeg remain discoverable.
+    """
+    if os.name != "nt":
+        return
+
+    try:
+        import winreg
+
+        current = os.environ.get("PATH", "")
+        current_parts = [p for p in current.split(os.pathsep) if p]
+        seen = {p.lower() for p in current_parts}
+        merged = list(current_parts)
+
+        registry_paths: list[str] = []
+
+        with winreg.OpenKey(
+            winreg.HKEY_CURRENT_USER, r"Environment"
+        ) as key:
+            try:
+                registry_paths.append(winreg.QueryValueEx(key, "Path")[0])
+            except FileNotFoundError:
+                pass
+
+        with winreg.OpenKey(
+            winreg.HKEY_LOCAL_MACHINE,
+            r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment",
+        ) as key:
+            try:
+                registry_paths.append(winreg.QueryValueEx(key, "Path")[0])
+            except FileNotFoundError:
+                pass
+
+        for raw in registry_paths:
+            expanded = os.path.expandvars(raw)
+            for part in expanded.split(os.pathsep):
+                cleaned = part.strip()
+                if not cleaned or cleaned.lower() in seen:
+                    continue
+                merged.append(cleaned)
+                seen.add(cleaned.lower())
+
+        os.environ["PATH"] = os.pathsep.join(merged)
+    except Exception as exc:
+        logger.debug("Could not hydrate Windows PATH from registry: %s", exc)
+
+
+_hydrate_windows_path()
+
+# ---------------------------------------------------------------------------
 # ffmpeg guard — must be available before pydub is used
 # ---------------------------------------------------------------------------
 if not shutil.which("ffmpeg"):
@@ -47,6 +103,29 @@ if not shutil.which("ffmpeg"):
 _PROJECT_ROOT = str(Path(__file__).resolve().parents[2])
 if _PROJECT_ROOT not in sys.path:
     sys.path.insert(0, _PROJECT_ROOT)
+
+
+def _ensure_audio_runtime() -> None:
+    """
+    Fail fast on Python 3.13+ when pydub's audioop dependency is missing.
+    Python 3.13 removed stdlib audioop, so audioop-lts must be installed.
+    """
+    if sys.version_info < (3, 13):
+        return
+
+    has_audioop = importlib.util.find_spec("audioop") is not None
+    has_pyaudioop = importlib.util.find_spec("pyaudioop") is not None
+    if has_audioop or has_pyaudioop:
+        return
+
+    raise RuntimeError(
+        "Audio pipeline dependency missing: Python 3.13+ removed stdlib 'audioop'. "
+        "Install the compatibility package with "
+        "'pip install audioop-lts' or reinstall from requirements.txt."
+    )
+
+
+_ensure_audio_runtime()
 
 from mcp.tools.audio_tools.tts_tool import TTSTool          # noqa: E402
 from mcp.tools.audio_tools.bgm_tool import BGMTool          # noqa: E402
@@ -145,7 +224,7 @@ def bgm_node(state: AudioPipelineState) -> AudioPipelineState:
         duration_sec = scene.get("duration_seconds", 8)
         duration_ms = int(duration_sec * 1000)
         try:
-            path = _bgm_tool.get_bgm(mood, duration_ms, scene_id)
+            path = _bgm_tool.get_bgm(mood, duration_ms, scene_id, scene=scene)
             scene["_bgm_audio"] = path
             logger.info("BGM done for %s → %s", scene_id, path)
         except Exception as exc:

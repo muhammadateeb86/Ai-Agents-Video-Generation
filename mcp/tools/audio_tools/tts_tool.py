@@ -5,7 +5,6 @@ Fallback: Coqui TTS (local)
 """
 
 import os
-import time
 import logging
 import requests
 from pathlib import Path
@@ -16,16 +15,20 @@ load_dotenv()
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
-# ElevenLabs free voice IDs (hardcoded as required)
+# ElevenLabs free voice IDs
+# Verify these are still valid by calling:
+#   GET https://api.elevenlabs.io/v1/voices  (with xi-api-key header)
 # ---------------------------------------------------------------------------
 ELEVENLABS_VOICES = {
-    "Rachel":  "21m00Tcm4TlvDq8ikWAM",
-    "Domi":    "AZnzlk1XvdvUeBnXmlld",
-    "Bella":   "EXAVITQu4vr4xnSDxMaL",
-    "Antoni":  "ErXwobaYiN019PkySvjV",
+    "Domi":  "N2lVS1w4EtoT3dr4eOWO",
+    "Bella": "XrExE9yKIg1WjnnlVkGX",
 }
 
 ELEVENLABS_API_BASE = "https://api.elevenlabs.io/v1/text-to-speech"
+
+# Output format passed as a query parameter (canonical ElevenLabs approach).
+# mp3_44100_128 = MP3 @ 44.1 kHz / 128 kbps — available on all plans.
+ELEVENLABS_OUTPUT_FORMAT = "mp3_44100_128"
 
 
 def _check_ffmpeg() -> bool:
@@ -76,7 +79,7 @@ class TTSTool:
         Returns
         -------
         str
-            Path to the saved .mp3 clip.
+            Path to the saved .mp3 clip, or "" if the line is empty.
         """
         if not line or not line.strip():
             logger.warning("Empty line for %s in %s — skipping.", character, scene_id)
@@ -171,16 +174,24 @@ class TTSTool:
         """
         Call the ElevenLabs TTS API and save the mp3.
 
+        Fixes vs. original
+        ------------------
+        1. output_format is passed as a query parameter (canonical approach).
+           The Accept header alone is not the documented way to select format.
+        2. Full error body is logged (not truncated to 200 chars) so issues
+           like invalid voice IDs or quota errors are fully visible.
+
         Returns True on success, False on any error.
         """
         voice_name = self._assign_voice(character)
         voice_id = ELEVENLABS_VOICES[voice_name]
-        url = f"{ELEVENLABS_API_BASE}/{voice_id}"
+
+        # FIX 1: output_format as query parameter, not just Accept header
+        url = f"{ELEVENLABS_API_BASE}/{voice_id}?output_format={ELEVENLABS_OUTPUT_FORMAT}"
 
         headers = {
             "xi-api-key": self.api_key,
             "Content-Type": "application/json",
-            "Accept": "audio/mpeg",
         }
         payload = {
             "text": text,
@@ -199,8 +210,9 @@ class TTSTool:
                 logger.info("ElevenLabs OK → %s", out_path)
                 return True
             else:
+                # FIX 2: log the full error body so voice ID / quota issues are visible
                 logger.warning(
-                    "ElevenLabs returned %s: %s", resp.status_code, resp.text[:200]
+                    "ElevenLabs returned %s: %s", resp.status_code, resp.text
                 )
                 return False
         except Exception as exc:

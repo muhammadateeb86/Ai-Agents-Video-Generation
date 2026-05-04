@@ -59,6 +59,8 @@ sudo apt install ffmpeg
 pip install -r requirements.txt
 ```
 
+Note: `TTS==0.22.0` is only installed on Python 3.11 and below. On Python 3.12+ the pipeline still works with ElevenLabs, and if that is unavailable it falls back to generating silent placeholder audio.
+
 ### 3. Environment variables
 
 ```bash

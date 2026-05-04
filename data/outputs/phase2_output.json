@@ -1,5 +1,5 @@
 {
-  "project_id": "550e8400-e29b-41d4-a716-446655440000",
+  "project_id": "climactic-audio-demo-001",
   "timing_manifest": [
     {
       "scene_id": "s1",
@@ -7,23 +7,50 @@
       "bgm_audio_file": "data/temp/s1_bgm.mp3",
       "merged_audio_file": "data/temp/s1_merged.mp3",
       "start_ms": 0,
-      "end_ms": 8000,
-      "duration_ms": 8000
+      "end_ms": 13768,
+      "duration_ms": 13768
     },
     {
       "scene_id": "s2",
       "dialogue_audio_file": "data/temp/s2_dialogue.mp3",
       "bgm_audio_file": "data/temp/s2_bgm.mp3",
       "merged_audio_file": "data/temp/s2_merged.mp3",
-      "start_ms": 8000,
-      "end_ms": 15000,
-      "duration_ms": 7000
+      "start_ms": 13768,
+      "end_ms": 24749,
+      "duration_ms": 10981
+    },
+    {
+      "scene_id": "s3",
+      "dialogue_audio_file": "data/temp/s3_dialogue.mp3",
+      "bgm_audio_file": "data/temp/s3_bgm.mp3",
+      "merged_audio_file": "data/temp/s3_merged.mp3",
+      "start_ms": 24749,
+      "end_ms": 37330,
+      "duration_ms": 12581
+    },
+    {
+      "scene_id": "s4",
+      "dialogue_audio_file": "data/temp/s4_dialogue.mp3",
+      "bgm_audio_file": "data/temp/s4_bgm.mp3",
+      "merged_audio_file": "data/temp/s4_merged.mp3",
+      "start_ms": 37330,
+      "end_ms": 47868,
+      "duration_ms": 10538
+    },
+    {
+      "scene_id": "s5",
+      "dialogue_audio_file": "data/temp/s5_dialogue.mp3",
+      "bgm_audio_file": "data/temp/s5_bgm.mp3",
+      "merged_audio_file": "data/temp/s5_merged.mp3",
+      "start_ms": 47868,
+      "end_ms": 60868,
+      "duration_ms": 13000
     }
   ],
   "full_audio_track": "data/outputs/full_audio.mp3",
   "summary": {
-    "total_scenes": 2,
-    "total_duration_ms": 15000,
+    "total_scenes": 5,
+    "total_duration_ms": 60868,
     "run_status": "success",
     "errors": []
   }

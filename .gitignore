@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Generated media and temp artifacts
+data/temp/**
+!data/temp/.gitkeep
+
+data/outputs/*.mp3
+data/outputs/*.mp4
+data/outputs/*.png
+data/outputs/*.srt
+data/outputs/*.concat.txt
+data/outputs/phase2_output.json
+data/outputs/phase3_output.json
+data/outputs/story_output.json
+!data/outputs/.gitkeep
+!data/outputs/phase2_audio_handoff.json
+!data/outputs/marvel_phase2_audio_handoff.json
+!data/outputs/phase3_video_handoff.json
+
+# Local model / Automatic1111 extras
+models/
+outputs/
