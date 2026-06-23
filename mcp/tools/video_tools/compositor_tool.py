@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import shutil
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -45,6 +46,67 @@ class CompositorTool:
         self._draw_dialogue(image, scene, palette)
         self._draw_caption(image, scene, palette, camera_movement)
 
+        image = image.filter(ImageFilter.GaussianBlur(radius=0.2)).convert("RGB")
+        image.save(target, format="PNG")
+        return str(target)
+
+    def render_face_card(
+        self,
+        character: dict,
+        output_path: str,
+        *,
+        size: tuple[int, int] = (1280, 720),
+    ) -> str:
+        """Render a simple face-forward placeholder for lip-sync fallbacks."""
+        target = Path(output_path)
+        target.parent.mkdir(parents=True, exist_ok=True)
+
+        width, height = size
+        palette = self._palette("studio", "")
+        image = Image.new("RGBA", size, (*palette["bg_top"], 255))
+        self._draw_background(image, palette, "studio")
+
+        overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
+        draw = ImageDraw.Draw(overlay)
+
+        # Simple silhouette
+        head_r = int(min(width, height) * 0.16)
+        head_center = (width // 2, int(height * 0.34))
+        draw.ellipse(
+            (
+                head_center[0] - head_r,
+                head_center[1] - head_r,
+                head_center[0] + head_r,
+                head_center[1] + head_r,
+            ),
+            fill=(240, 232, 224, 235),
+            outline=(40, 40, 50, 120),
+            width=4,
+        )
+        draw.rounded_rectangle(
+            (
+                width * 0.36,
+                height * 0.48,
+                width * 0.64,
+                height * 0.86,
+            ),
+            radius=60,
+            fill=(220, 210, 200, 235),
+            outline=(40, 40, 50, 120),
+            width=4,
+        )
+
+        name = str(character.get("name", "Speaker")).strip() or "Speaker"
+        caption_font = self._font(36)
+        draw.text(
+            (width * 0.5, height * 0.78),
+            name,
+            font=caption_font,
+            fill=(24, 26, 30, 235),
+            anchor="mm",
+        )
+
+        image.alpha_composite(overlay)
         image = image.filter(ImageFilter.GaussianBlur(radius=0.2)).convert("RGB")
         image.save(target, format="PNG")
         return str(target)
@@ -124,24 +186,46 @@ class CompositorTool:
         return output_path
 
     def concatenate_clips(self, clip_paths: list[str], output_path: str) -> str:
-        manifest = self.ffmpeg.write_concat_manifest(
-            clip_paths,
-            Path(output_path).with_suffix(".concat.txt"),
-        )
+        if not clip_paths:
+            raise ValueError("No clips provided for concatenation.")
+        output_target = Path(output_path)
+        if len(clip_paths) == 1:
+            output_target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(clip_paths[0], output_path)
+            return output_path
+
+        output_temp = output_target
+        if str(output_target) in clip_paths:
+            output_temp = output_target.with_name(
+                f"{output_target.stem}.tmp{output_target.suffix}"
+            )
+
+        input_args: list[str] = []
+        for path in clip_paths:
+            input_args.extend(["-i", path])
+
+        concat_filter = f"concat=n={len(clip_paths)}:v=1:a=1"
         self.ffmpeg.run(
             [
                 "-y",
-                "-f",
-                "concat",
-                "-safe",
-                "0",
-                "-i",
-                manifest,
-                "-c",
-                "copy",
-                output_path,
+                *input_args,
+                "-filter_complex",
+                concat_filter,
+                "-c:v",
+                "libx264",
+                "-preset",
+                "medium",
+                "-pix_fmt",
+                "yuv420p",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "192k",
+                str(output_temp),
             ]
         )
+        if output_temp != output_target:
+            shutil.move(str(output_temp), output_path)
         return output_path
 
     def burn_subtitles(self, input_video: str, subtitle_path: str, output_path: str) -> str:
@@ -421,8 +505,8 @@ class CompositorTool:
         seen: set[str] = set()
         for line in scene.get("dialogue", []):
             name = line.get("character", "")
-            if name and name not in seen:
-                used.append(by_name.get(name, {"name": name, "visual_description": ""}))
+            if name and name in by_name and name not in seen:
+                used.append(by_name[name])
                 seen.add(name)
         return used or [{"name": "Narrator", "visual_description": ""}]
 

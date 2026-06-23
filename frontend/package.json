@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "dev": "python -m backend.app",
+    "start": "python -m backend.app"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

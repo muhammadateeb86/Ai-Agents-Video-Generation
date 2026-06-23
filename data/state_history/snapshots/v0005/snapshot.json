@@ -1,0 +1,31 @@
+{
+  "version": 5,
+  "created_at": "2026-05-12T12:07:01.959821+00:00",
+  "reason": "before:apply_visual_filter",
+  "intent": {
+    "raw_query": "apply noir filter effect on scene 2",
+    "intent": "apply_visual_filter",
+    "target": "video_frame",
+    "scope": "s2",
+    "parameters": {
+      "filter": "sepia",
+      "user_instruction": "noir filter effect"
+    },
+    "confidence": 1.0
+  },
+  "snapshot_dir": "data/state_history/snapshots/v0005",
+  "asset_paths": [
+    "data/outputs/story_output.json",
+    "data/outputs/phase2_output.json",
+    "data/outputs/phase3_output.json",
+    "data/outputs/final_output.mp4",
+    "data/outputs/final_output_draft.mp4",
+    "data/outputs/full_audio.mp3",
+    "data/outputs/subtitles.srt",
+    "data/temp/video/lipsync/s1_lipsync_faded.mp4",
+    "data/temp/video/lipsync/s2_lipsync_faded.mp4",
+    "data/temp/video/lipsync/s3_lipsync_faded.mp4",
+    "data/temp/video/lipsync/s4_lipsync_faded.mp4",
+    "data/temp/video/lipsync/s5_lipsync_faded.mp4"
+  ]
+}

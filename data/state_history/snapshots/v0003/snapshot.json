@@ -1,0 +1,35 @@
+{
+  "version": 3,
+  "created_at": "2026-05-07T09:05:21.863642+00:00",
+  "reason": "before:apply_visual_filter",
+  "intent": {
+    "raw_query": "make scene 3 darker",
+    "intent": "apply_visual_filter",
+    "target": "video_frame",
+    "scope": "s3",
+    "parameters": {
+      "filter": "darker"
+    },
+    "confidence": 0.9
+  },
+  "snapshot_dir": "data/state_history/snapshots/v0003",
+  "asset_paths": [
+    "data/outputs/story_output.json",
+    "data/outputs/phase2_output.json",
+    "data/outputs/phase3_output.json",
+    "data/outputs/final_output.mp4",
+    "data/outputs/final_output_draft.mp4",
+    "data/outputs/full_audio.mp3",
+    "data/outputs/subtitles.srt",
+    "data/temp/video/s1.png",
+    "data/temp/video/s1.mp4",
+    "data/temp/video/s2.png",
+    "data/temp/video/s2.mp4",
+    "data/temp/video/s3.png",
+    "data/temp/video/s3.mp4",
+    "data/temp/video/s4.png",
+    "data/temp/video/s4.mp4",
+    "data/temp/video/s5.png",
+    "data/temp/video/s5.mp4"
+  ]
+}

@@ -143,6 +143,7 @@ from langgraph.checkpoint.memory import MemorySaver  # noqa: E402
 
 
 class AudioPipelineState(TypedDict):
+    _input_path: str
     project_id: str
     scenes: list[dict]
     characters: list[dict]
@@ -165,25 +166,107 @@ _merger = AudioMerger()
 # ===========================================================================
 
 
+def _infer_character_gender(character: dict) -> str:
+    text = " ".join(
+        str(character.get(key, ""))
+        for key in ("name", "role", "voice_personality", "visual_description")
+    ).lower()
+    female_terms = {
+        "female",
+        "woman",
+        "girl",
+        "mother",
+        "sister",
+        "daughter",
+        "wife",
+        "aunt",
+        "amira",
+        "aisha",
+        "fatima",
+        "zainab",
+        "sara",
+        "sarah",
+        "maryam",
+        "ayesha",
+    }
+    male_terms = {
+        "male",
+        "man",
+        "boy",
+        "father",
+        "brother",
+        "son",
+        "husband",
+        "uncle",
+        "teacher",
+        "mr.",
+        "owais",
+        "idrees",
+        "ali",
+        "ahmed",
+        "ahmad",
+        "muhammad",
+        "mohammad",
+        "ateeb",
+    }
+    if any(term in text for term in female_terms):
+        return "female"
+    if any(term in text for term in male_terms):
+        return "male"
+    return "unknown"
+
+
 def load_input_node(state: AudioPipelineState) -> AudioPipelineState:
-    """Read phase2_audio_handoff.json and populate state."""
-    input_path = state.get("_input_path", "data/outputs/phase2_audio_handoff.json")
+    """Read story_output.json (preferred) or legacy handoff and populate state."""
+    input_path = state.get("_input_path", "data/outputs/story_output.json")
     try:
         with open(input_path, "r", encoding="utf-8") as f:
             data = json.load(f)
 
-        state["project_id"] = data.get("project_id", "unknown")
-        state["scenes"] = data.get("scenes", [])
-        state["characters"] = data.get("characters", [])
+        if "scenes" in data:
+            state["project_id"] = data.get("project_id", "unknown")
+            state["scenes"] = data.get("scenes", [])
+            state["characters"] = data.get("characters", [])
+            handoff = data.get("phase2_audio_handoff", {})
+        else:
+            handoff = data
+            story_path = Path("data/outputs/story_output.json")
+            if story_path.exists():
+                with story_path.open("r", encoding="utf-8") as handle:
+                    story_data = json.load(handle)
+                state["project_id"] = story_data.get("project_id", "unknown")
+                state["scenes"] = story_data.get("scenes", [])
+                state["characters"] = story_data.get("characters", [])
+                story_handoff = story_data.get("phase2_audio_handoff", {})
+                if story_handoff and isinstance(story_handoff, dict):
+                    handoff = {**story_handoff, **handoff}
+            else:
+                state["project_id"] = data.get("project_id", "unknown")
+                state["scenes"] = data.get("scenes", [])
+                state["characters"] = data.get("characters", [])
 
-        handoff = data.get("phase2_audio_handoff", {})
-        state["voice_configs"] = handoff.get("voice_configs", [])
+        state["voice_configs"] = handoff.get("voice_configs", []) if isinstance(handoff, dict) else []
+        if not state["voice_configs"] and state.get("characters"):
+            state["voice_configs"] = [
+                {
+                    "character": character.get("name", ""),
+                    "tts_model": "eleven_monolingual_v1",
+                    "stability": 0.5,
+                    "similarity_boost": 0.75,
+                }
+                for character in state["characters"]
+                if character.get("name")
+            ]
 
         logger.info(
             "Loaded input: project_id=%s  scenes=%d",
             state["project_id"],
             len(state["scenes"]),
         )
+        if not state["scenes"]:
+            msg = f"No scenes found in input: {input_path}"
+            logger.error(msg)
+            state["errors"].append(msg)
     except FileNotFoundError:
         msg = f"Input file not found: {input_path}"
         logger.error(msg)
@@ -198,7 +281,20 @@ def load_input_node(state: AudioPipelineState) -> AudioPipelineState:
 
 def tts_node(state: AudioPipelineState) -> AudioPipelineState:
     """Synthesise dialogue audio for every scene."""
-    voice_configs = state.get("voice_configs", [])
+    character_meta = {
+        character.get("name"): character
+        for character in state.get("characters", [])
+        if character.get("name")
+    }
+    voice_configs = []
+    for config in state.get("voice_configs", []):
+        enriched = dict(config)
+        meta = character_meta.get(enriched.get("character"), {})
+        if meta:
+            enriched.setdefault("voice_personality", meta.get("voice_personality", ""))
+            enriched.setdefault("role", meta.get("role", ""))
+            enriched.setdefault("gender", _infer_character_gender(meta))
+        voice_configs.append(enriched)
 
     for scene in state.get("scenes", []):
         scene_id = scene["scene_id"]
@@ -378,14 +474,14 @@ def run(input_path: str = "data/outputs/phase2_audio_handoff.json") -> dict:
 
     Parameters
     ----------
-    input_path : Path to phase2_audio_handoff.json (produced by Phase 1).
+    input_path : Path to story_output.json (preferred) or legacy handoff.
 
     Returns
     -------
     dict  Contents of phase2_output.json (timing_manifest + full_audio_track + summary).
     """
     initial_state: AudioPipelineState = {
-        "_input_path": input_path,   # type: ignore[typeddict-unknown-key]
+        "_input_path": input_path,
         "project_id": "",
         "scenes": [],
         "characters": [],
@@ -430,8 +526,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run Phase 2 Audio Generation pipeline.")
     parser.add_argument(
         "--input",
-        default="data/outputs/phase2_audio_handoff.json",
-        help="Path to phase2_audio_handoff.json",
+        default="data/outputs/story_output.json",
+        help="Path to story_output.json (preferred) or legacy handoff JSON",
     )
     args = parser.parse_args()
 

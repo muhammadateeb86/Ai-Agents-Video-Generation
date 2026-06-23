@@ -34,7 +34,9 @@ class Automatic1111ImageTool:
         self.height = int(os.getenv("AUTOMATIC1111_HEIGHT", "720"))
         self.negative_prompt = os.getenv(
             "AUTOMATIC1111_NEGATIVE_PROMPT",
-            "lowres, blurry, bad anatomy, extra limbs, duplicate, watermark, text, logo, deformed, cropped face, flat lighting",
+            "lowres, blurry, bad anatomy, extra limbs, duplicate, duplicated person, clone, twins, "
+            "multiple copies of same character, extra person, crowd, watermark, text, logo, "
+            "deformed, cropped face, flat lighting",
         )
         self.override_settings = self._load_override_settings()
 
@@ -45,11 +47,13 @@ class Automatic1111ImageTool:
         visual_prompt: str,
         characters: list[dict],
         output_path: str,
+        negative_prompt: str | None = None,
     ) -> str:
         prompt = self._build_prompt(scene=scene, visual_prompt=visual_prompt, characters=characters)
+        resolved_negative = negative_prompt if negative_prompt is not None else self.negative_prompt
         payload = {
             "prompt": prompt,
-            "negative_prompt": self.negative_prompt,
+            "negative_prompt": resolved_negative,
             "sampler_name": self.sampler_name,
             "steps": self.steps,
             "cfg_scale": self.cfg_scale,
@@ -104,7 +108,13 @@ class Automatic1111ImageTool:
 
     @staticmethod
     def _build_prompt(scene: dict, visual_prompt: str, characters: list[dict]) -> str:
-        names_in_scene = [line.get("character", "") for line in scene.get("dialogue", [])]
+        names_in_scene: list[str] = []
+        seen_names: set[str] = set()
+        for line in scene.get("dialogue", []):
+            name = str(line.get("character", "")).strip()
+            if name and name not in seen_names:
+                names_in_scene.append(name)
+                seen_names.add(name)
         character_map = {c.get("name"): c for c in characters if c.get("name")}
         visual_bits: list[str] = []
         for name in names_in_scene:
@@ -117,16 +127,20 @@ class Automatic1111ImageTool:
         shot = str(visual_prompt).strip()
         description = str(scene.get("description", "")).strip()
         tone = str(scene.get("tone", "")).strip()
-        dialogue_context = " | ".join(
-            f"{line.get('character', '')}: {line.get('line', '')}" for line in scene.get("dialogue", [])[:3]
-        )
+        visible_count = len(visual_bits)
+        if visible_count == 1:
+            cast_instruction = "Exactly one visible person/character, no second person, no duplicate subject"
+        elif visible_count > 1:
+            cast_instruction = f"Exactly {visible_count} visible people/characters, no duplicate copies"
+        else:
+            cast_instruction = ""
 
         prompt_parts = [
             shot,
             f"Scene action: {description}" if description else "",
             f"Characters on screen: {'; '.join(visual_bits)}" if visual_bits else "",
+            cast_instruction,
             f"Emotional tone: {tone}" if tone else "",
-            f"Dialogue context: {dialogue_context}" if dialogue_context else "",
             "cinematic lighting, coherent anatomy, detailed environment, story-consistent composition, high quality film still",
         ]
         return ", ".join(part for part in prompt_parts if part)

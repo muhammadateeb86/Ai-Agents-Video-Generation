@@ -151,6 +151,20 @@ class TestTTSTool(unittest.TestCase):
         self.assertTrue(Path(out_path).exists())
         self.assertGreater(Path(out_path).stat().st_size, 0)
 
+    def test_fallback_profiles_are_character_specific(self):
+        """Local fallback profiles should create distinct voices per character."""
+        teacher = self.tool._voice_profile(
+            "Teacher",
+            {"voice_personality": "authoritative and frustrated"},
+        )
+        student = self.tool._voice_profile(
+            "Student",
+            {"voice_personality": "young defensive student"},
+        )
+
+        self.assertNotEqual(teacher["pitch"], student["pitch"])
+        self.assertNotEqual(teacher["filter"], student["filter"])
+
 
 # ===========================================================================
 # BGMTool tests

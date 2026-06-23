@@ -53,6 +53,12 @@ def _sample_story_payload() -> dict:
     }
 
 
+def _sample_story_payload_without_handoff() -> dict:
+    payload = _sample_story_payload()
+    payload.pop("phase3_video_handoff", None)
+    return payload
+
+
 def _sample_audio_payload(tmp_root: str) -> dict:
     return {
         "project_id": "video-test-project",
@@ -143,6 +149,20 @@ def test_automatic1111_image_tool_saves_png():
     assert Path(result).read_bytes().startswith(b"\x89PNG")
 
 
+def test_automatic1111_prompt_omits_dialogue_context_and_limits_single_subject():
+    from mcp.tools.vision_tools.image_gen_tool import Automatic1111ImageTool
+
+    scene = _sample_story_payload()["scenes"][0]
+    prompt = Automatic1111ImageTool._build_prompt(
+        scene,
+        scene["visual_prompt"],
+        [{"name": "Unit 734", "visual_description": "chrome robot"}],
+    )
+
+    assert "Dialogue context" not in prompt
+    assert "Exactly one visible person/character" in prompt
+
+
 def test_video_agent_returns_manifest_when_ffmpeg_missing():
     from agents.video_agent.agent import run
 
@@ -157,6 +177,59 @@ def test_video_agent_returns_manifest_when_ffmpeg_missing():
 
     assert result["summary"]["run_status"] == "partial"
     assert "missing ffmpeg" in result["summary"]["errors"][0]
+
+
+def test_video_agent_accepts_story_output_without_phase3_handoff():
+    from agents.video_agent.agent import run
+
+    tmp_dir = tempfile.mkdtemp()
+    story_path = Path(tmp_dir) / "story_output.json"
+    audio_path = Path(tmp_dir) / "phase2_output.json"
+    story_path.write_text(json.dumps(_sample_story_payload_without_handoff()), encoding="utf-8")
+    audio_path.write_text(json.dumps(_sample_audio_payload(tmp_dir)), encoding="utf-8")
+
+    with patch("agents.video_agent.agent._ffmpeg.require", side_effect=RuntimeError("missing ffmpeg")):
+        result = run(str(story_path), str(audio_path))
+
+    assert result["summary"]["total_scenes"] == 2
+    assert result["summary"]["run_status"] == "partial"
+
+
+def test_lipsync_face_asset_is_centered_single_frame():
+    from PIL import Image
+
+    from agents.video_agent.agent import _prepare_lipsync_face_asset
+
+    tmp_dir = Path(tempfile.mkdtemp())
+    source = tmp_dir / "wide_face.png"
+    Image.new("RGB", (1280, 720), (240, 220, 200)).save(source)
+
+    result = _prepare_lipsync_face_asset(str(source), tmp_dir)
+
+    with Image.open(result) as image:
+        assert image.size == (1280, 720)
+        assert Path(result).name == "wide_face_lipsync.png"
+
+
+def test_video_agent_filters_visual_characters_from_scene_text():
+    from agents.video_agent.agent import _characters_for_visual_scene
+
+    scene = {
+        "description": "Father returns empty-handed from the market.",
+        "dialogue": [
+            {"character": "Father", "line": "No milk today."},
+            {"character": "Ateeb", "line": "But I am hungry."},
+        ],
+        "visual_prompt": "A dramatic shot of a worn-out father standing alone at a market stall.",
+    }
+    characters = [
+        {"name": "Father", "visual_description": "worn-out father"},
+        {"name": "Ateeb", "visual_description": "young child"},
+    ]
+
+    visible = _characters_for_visual_scene(scene, characters)
+
+    assert [character["name"] for character in visible] == ["Father"]
 
 
 def test_video_agent_falls_back_when_automatic1111_fails():

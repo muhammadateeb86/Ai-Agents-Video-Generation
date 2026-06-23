@@ -233,8 +233,6 @@ def serialize_node(state: PipelineState) -> PipelineState:
 			"story": state.get("story", {}),
 			"scenes": state.get("scenes", []),
 			"characters": state.get("characters", []),
-			"phase2_audio_handoff": state.get("phase2_audio_handoff", {}),
-			"phase3_video_handoff": state.get("phase3_video_handoff", {}),
 			"summary": state.get("summary", {}),
 		}
 
@@ -243,18 +241,17 @@ def serialize_node(state: PipelineState) -> PipelineState:
 	output_dir.mkdir(parents=True, exist_ok=True)
 
 	story_path = output_dir / "story_output.json"
-	phase2_path = output_dir / "phase2_audio_handoff.json"
-	phase3_path = output_dir / "phase3_video_handoff.json"
 
+	narrative_payload = {
+		"project_id": payload.get("project_id", ""),
+		"prompt": payload.get("prompt", ""),
+		"story": payload.get("story", {}),
+		"scenes": payload.get("scenes", []),
+		"characters": payload.get("characters", []),
+		"summary": payload.get("summary", {}),
+	}
 	story_path.write_text(
-		json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
-	)
-	phase2_path.write_text(
-		json.dumps(payload["phase2_audio_handoff"], indent=2, ensure_ascii=False),
-		encoding="utf-8",
-	)
-	phase3_path.write_text(
-		json.dumps(payload["phase3_video_handoff"], indent=2, ensure_ascii=False),
+		json.dumps(narrative_payload, indent=2, ensure_ascii=False),
 		encoding="utf-8",
 	)
 
@@ -294,3 +291,29 @@ def build_story_graph():
 	graph.add_edge("serialize_node", END)
 
 	return graph.compile(checkpointer=MemorySaver())
+
+
+if __name__ == "__main__":
+	import argparse
+
+	from agents.orchestrator.workflow import run
+
+	parser = argparse.ArgumentParser(description="Run Phase 1 Story Generation.")
+	parser.add_argument(
+		"--prompt",
+		default=None,
+		help="Story prompt to seed the pipeline.",
+	)
+	args = parser.parse_args()
+
+	prompt = args.prompt
+	if not prompt:
+		prompt = input("Enter story prompt: ").strip()
+		if not prompt:
+			raise SystemExit("Prompt is required.")
+
+	result = run(prompt)
+	output_dir = Path(__file__).resolve().parents[2] / "data" / "outputs"
+	print("\n=== Phase 1 Complete ===")
+	print(f"Story output   : {output_dir / 'story_output.json'}")
+	print(f"Run status     : {result.get('summary', {}).get('run_status', '')}")

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agentic AI Video Studio</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <main class="studio-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Phase 4 Web Interface</p>
+          <h1>Agentic AI Video Studio</h1>
+        </div>
+        <div class="status-pill" id="systemStatus">Ready</div>
+      </header>
+
+      <section class="workspace">
+        <div class="control-pane">
+          <section class="panel prompt-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Prompt</p>
+                <h2>Create Short Film</h2>
+              </div>
+              <button class="icon-button" id="refreshBtn" title="Refresh outputs">↻</button>
+            </div>
+            <textarea
+              id="promptInput"
+              placeholder="A young astronaut discovers a hidden ocean on Mars..."
+            ></textarea>
+            <div class="switch-row">
+              <label><input type="checkbox" id="subtitlesToggle" checked /> Subtitles</label>
+              <label><input type="checkbox" id="lipsyncToggle" checked /> Lip-sync</label>
+            </div>
+            <div class="button-grid">
+              <button class="primary" data-phase="all">Run Full Pipeline</button>
+              <button data-phase="story">Phase 1 Story</button>
+              <button data-phase="audio">Phase 2 Audio</button>
+              <button data-phase="video">Phase 3 Video</button>
+            </div>
+          </section>
+
+          <section class="panel progress-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Progress</p>
+                <h2>Pipeline Monitor</h2>
+              </div>
+              <span id="jobPhase">Idle</span>
+            </div>
+            <div class="meter"><span id="progressBar"></span></div>
+            <p id="jobMessage" class="muted">No active job.</p>
+            <div class="phase-row">
+              <div class="phase-chip" id="phaseStory">Story</div>
+              <div class="phase-chip" id="phaseAudio">Audio</div>
+              <div class="phase-chip" id="phaseVideo">Video</div>
+              <div class="phase-chip" id="phaseEdit">Edit</div>
+            </div>
+          </section>
+
+          <section class="panel edit-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Edit Agent</p>
+                <h2>Natural Language Edits</h2>
+              </div>
+            </div>
+            <textarea
+              id="editInput"
+              placeholder="Make scene 2 lighter, remove subtitles, speed up scene 3 by 1.5x..."
+            ></textarea>
+            <div class="button-row">
+              <button class="accent" id="applyEditBtn">Apply Edit</button>
+              <button id="historyBtn">History</button>
+            </div>
+            <div id="editResult" class="result-box">Snapshots appear after edits.</div>
+          </section>
+        </div>
+
+        <div class="preview-pane">
+          <section class="video-stage">
+            <div class="stage-head">
+              <div>
+                <p class="eyebrow">Output</p>
+                <h2>Final Video Preview</h2>
+              </div>
+              <a id="downloadLink" class="download-link" href="#" aria-disabled="true">Download MP4</a>
+            </div>
+            <video id="videoPreview" controls playsinline></video>
+            <div class="empty-video" id="emptyVideo">Run Phase 3 to render final_output.mp4</div>
+          </section>
+
+          <section class="panel summary-panel">
+            <div class="summary-grid">
+              <div>
+                <span id="sceneCount">0</span>
+                <p>Scenes</p>
+              </div>
+              <div>
+                <span id="durationCount">0s</span>
+                <p>Duration</p>
+              </div>
+              <div>
+                <span id="renderCount">0</span>
+                <p>Rendered Clips</p>
+              </div>
+              <div>
+                <span id="versionCount">0</span>
+                <p>Versions</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel history-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Undo</p>
+                <h2>Version History</h2>
+              </div>
+            </div>
+            <div id="historyList" class="history-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

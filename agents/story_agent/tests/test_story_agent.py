@@ -169,5 +169,3 @@ def test_output_file_saved(pipeline_result):
 	base_dir = Path(__file__).resolve().parents[3]
 	output_dir = base_dir / "data" / "outputs"
 	assert (output_dir / "story_output.json").exists()
-	assert (output_dir / "phase2_audio_handoff.json").exists()
-	assert (output_dir / "phase3_video_handoff.json").exists()
